@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawCare AI</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#f4fff7;
+    color:#333;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+h1{
+    color:#2e8b57;
+    text-align:center;
+}
+
+h2{
+    color:#2e8b57;
+    margin-bottom:10px;
+}
+
+p{
+    line-height:1.6;
+}
+
+input[type="file"],
+textarea{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:1px solid #ccc;
+    border-radius:10px;
+}
+
+textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+button{
+    background:#2e8b57;
+    color:white;
+    border:none;
+    padding:12px 24px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:15px;
+    font-size:16px;
+}
+
+button:hover{
+    background:#246b44;
+}
+
+#preview{
+    width:100%;
+    max-height:300px;
+    object-fit:contain;
+    margin-top:15px;
+    border-radius:10px;
+    display:none;
+}
+
+.result{
+    display:none;
+    background:#eefcf2;
+    border-left:6px solid #2e8b57;
+}
+
+.badge{
+    display:inline-block;
+    background:#ffcc00;
+    padding:5px 12px;
+    border-radius:20px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+footer{
+    text-align:center;
+    color:gray;
+    margin-top:20px;
+}
+
+@media(max-width:600px){
+    h1{
+        font-size:28px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- START SCREEN -->
+    <div class="card">
+        <h1>🐾 PawCare AI</h1>
+        <br>
+        <p><strong>Problem:</strong></p >
+        <p>
+        People often cannot identify whether a stray animal is healthy,
+        injured, dehydrated, or needs immediate care.
+        </p >
+    </div>
+
+    <!-- INPUT SECTION -->
+    <div class="card">
+        <h2>Upload Animal Information</h2>
+
+        <label>Animal Photo</label>
+        <input type="file" id="imageInput" accept="image/*">
+
+        < img id="preview">
+
+        <br><br>
+
+        <label>Description</label>
+        <textarea id="description"
+        placeholder="Example: This cat looks thin and weak."></textarea>
+
+        <button onclick="analyzeAnimal()">Analyze</button>
+    </div>
+
+    <!-- RESULT SECTION -->
+    <div class="card result" id="resultSection">
+
+        <h2>AI Analysis Result</h2>
+
+        <p><strong>Possible Issue:</strong></p >
+        <p id="issue"></p >
+
+        <div class="badge" id="urgency"></div>
+
+        <br><br>
+
+        <p><strong>Basic Care Advice:</strong></p >
+        <p id="advice"></p >
+
+        <br>
+
+        <p><strong>Veterinary Recommendation:</strong></p >
+        <p id="vet"></p >
+
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="card">
+        <h2>How PawCare AI Works</h2>
+
+        <ol>
+            <li>Upload a photo of a cat or dog.</li>
+            <li>Describe the animal's condition.</li>
+            <li>Click the Analyze button.</li>
+            <li>The AI reviews the information.</li>
+            <li>The AI provides:
+                <ul>
+                    <li>Possible health issues</li>
+                    <li>Urgency level</li>
+                    <li>Basic care advice</li>
+                    <li>Veterinary recommendations</li>
+                </ul>
+            </li>
+        </ol>
+
+        <br>
+
+        <p>
+        PawCare AI is designed to assist animal welfare efforts and
+        help people make better decisions when helping stray animals.
+        </p >
+
+    </div>
+
+    <footer>
+        PawCare AI • Animal Welfare Assistant
+    </footer>
+
+</div>
+
+<script>
+
+// Show image preview
+document.getElementById("imageInput")
+.addEventListener("change", function(event){
+
+    const file = event.target.files[0];
+
+    if(file){
+        const reader = new FileReader();
+
+        reader.onload = function(e){
+            const preview = document.getElementById("preview");
+            preview.src = e.target.result;
+            preview.style.display = "block";
+        }
+
+        reader.readAsDataURL(file);
+    }
+});
+
+function analyzeAnimal(){
+
+    const description =
+    document.getElementById("description")
+    .value
+    .toLowerCase();
+
+    let issue = "";
+    let urgency = "";
+    let advice = "";
+    let vet = "";
+
+    // Simulated AI result
+
+    if(description.includes("bleeding")
+        || description.includes("wound")
+        || description.includes("injured")){
+
+        issue = "Possible severe injury or open wound.";
+        urgency = "HIGH";
+        advice =
+        "Keep the animal calm. Apply gentle pressure if bleeding. Prevent licking.";
+        vet =
+        "Visit a veterinarian immediately.";
+
+    }
+
+    else if(description.includes("thin")
+        || description.includes("weak")
+        || description.includes("skinny")){
+
+        issue =
+        "Possible malnutrition or dehydration.";
+
+        urgency = "MEDIUM";
+
+        advice =
+        "Provide clean water, nutritious food, and a safe resting place.";
+
+        vet =
+        "Veterinary examination is recommended.";
+
+    }
+
+    else{
+
+        issue =
+        "No obvious problem detected from the description.";
+
+        urgency = "LOW";
+
+        advice =
+        "Continue monitoring the animal and provide food and water.";
+
+        vet =
+        "Visit a veterinarian if symptoms appear.";
+
+    }
+
+    document.getElementById("issue").innerText = issue;
+    document.getElementById("urgency").innerText =
+    "Urgency Level: " + urgency;
+    document.getElementById("advice").innerText = advice;
+    document.getElementById("vet").innerText = vet;
+
+    document.getElementById("resultSection")
+    .style.display = "block";
+}
+
+/*
+=================================================
+TEACHER SERVER CONNECTION PLACEHOLDER
+=================================================
+
+Future integration example:
+
+fetch("https://teacher-server-url/api/analyze", {
+    method: "POST",
+    body: formData
+})
+.then(response => response.json())
+.then(data => {
+    // Display real AI analysis here
+});
+
+The current version uses simulated AI responses
+for demonstration purposes.
+
+=================================================
+*/
+
+</script>
+
+</body>
+</html>
